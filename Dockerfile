@@ -7,7 +7,7 @@ COPY frontend/src/ ./src/
 COPY frontend/public/ ./public/
 RUN npm run build
 
-FROM --platform=$BUILDPLATFORM golang:1.26.10-bookworm@sha256:23ce71337b726608afb1bc00986e630a05034a87a87ea1fc2cd1ae5cf33387eb AS go-source
+FROM --platform=$BUILDPLATFORM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS go-source
 ENV GOTOOLCHAIN=local GOWORK=off CGO_ENABLED=0
 WORKDIR /work
 COPY backend/go.mod backend/go.sum ./
